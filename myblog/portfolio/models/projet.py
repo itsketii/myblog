@@ -12,7 +12,8 @@ class Projet(models.Model):
 
 
     class Meta:
-        pass
+        verbose_name = "Projet"
+        verbose_name_plural = "Projets"
     
     def __str__(self):
         return self.nom

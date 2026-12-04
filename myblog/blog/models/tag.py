@@ -1,11 +1,9 @@
 from django.db import models
+from base.models.standard_models import DefaultStandard
 
 
-class Tag(models.Model):
+class Tag(DefaultStandard):
     nom = models.CharField(max_length=100)
-    active = models.BooleanField(default=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    last_updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         pass
