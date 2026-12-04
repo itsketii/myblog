@@ -13,9 +13,6 @@ class Contact(DefaultStandard):
     email = models.EmailField(unique=True)
     telephone = models.CharField(max_length=15)
     adresse = models.TextField(null=True)
-    active = models.BooleanField(default=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    last_updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         verbose_name = "Contact"

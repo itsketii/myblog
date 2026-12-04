@@ -13,9 +13,6 @@ class Adresse(DefaultStandard):
     rue = models.CharField(max_length=100)
     longitude = models.FloatField()
     latitude = models.FloatField()
-    active = models.BooleanField(default=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    last_updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         verbose_name = "Adresse"
