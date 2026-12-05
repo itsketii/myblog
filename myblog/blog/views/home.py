@@ -1,12 +1,10 @@
 from django.shortcuts import render
 
-#create your view here
+# create your view here
 
 
 def home(request):
 
-    datas = {
-        
-    }
+    datas = {}
 
-    return render(request, 'index.html', datas)
+    return render(request, "base_index.html", datas)
