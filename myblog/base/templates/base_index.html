@@ -1,4 +1,23 @@
 {% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>{{ title }}</title>
+</head>
+<body>
 
+    <h1>Bienvenue sur mon blog</h1>
 
-<h1>Bienvenue sur mon blog</h1>
+    {% for article in articles %}
+        <div>
+            {% if article.image %}
+                <img src="{{ article.image.url }}" alt="{{ article.titre }}" width="300">
+            {% endif %}
+            <h2>{{ article.titre }}</h2>
+            <p>{{ article.contenu }}</p>
+        </div>
+    {% endfor %}
+
+</body>
+</html>
