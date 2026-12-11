@@ -3,21 +3,40 @@
 <html lang="fr">
 <head>
     <meta charset="utf-8">
-    <title>{{ title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ title }}{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
 
-    <h1>Bienvenue sur mon blog</h1>
-
-    {% for article in articles %}
-        <div>
-            {% if article.image %}
-                <img src="{{ article.image.url }}" alt="{{ article.titre }}" width="300">
-            {% endif %}
-            <h2>{{ article.titre }}</h2>
-            <p>{{ article.contenu }}</p>
+    <nav class="nav" aria-label="Navigation principale">
+        <a class="logo" href="{% url 'home' %}"><span class="logo__k">K</span>Ketsia</a>
+        <div class="nav__liens">
+            <a class="nav__lien{% if request.path == '/' %} est-actif{% endif %}" href="{% url 'home' %}"{% if request.path == '/' %} aria-current="page"{% endif %}>Blog</a>
+            <a class="nav__lien" href="#">À propos</a>
+            <a class="nav__lien" href="#">Boutique</a>
+            <a class="nav__lien nav__lien--portfolio" href="https://itsketii.github.io/Projet-4-PORTFOLIO/">Portfolio <span class="fleche">↗</span></a>
+            <a class="nav__lien nav__cta" href="#">Contact</a>
         </div>
-    {% endfor %}
+    </nav>
+
+    <main class="page">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="pied">
+        <h2 class="pied__titre" aria-label="Parlons."><span aria-hidden="true" style="--i:0">P</span><span aria-hidden="true" style="--i:1">a</span><span aria-hidden="true" style="--i:2">r</span><span aria-hidden="true" style="--i:3">l</span><span aria-hidden="true" style="--i:4">o</span><span aria-hidden="true" style="--i:5">n</span><span aria-hidden="true" style="--i:6">s</span><span aria-hidden="true" style="--i:7">.</span></h2>
+        <p class="pied__texte">Une question, un projet ou une collaboration ? Écris-moi.</p>
+        <div class="pied__boutons">
+            <a class="bouton" href="#">Écrire un message →</a>
+            <a class="bouton bouton--contour" href="https://itsketii.github.io/Projet-4-PORTFOLIO/">Voir mon portfolio ↗</a>
+        </div>
+        <p class="pied__bas">&copy; {% now "Y" %} Kouadio Ketsia</p>
+    </footer>
 
 </body>
 </html>

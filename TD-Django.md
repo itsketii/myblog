@@ -1,4 +1,4 @@
-# Consignes du TD Django (`myblog`) — Résumé fidèle du cours
+# Consignes du TD Django (`myblog`) - Résumé fidèle du cours
 
 Ce document résume l'ensemble des consignes données par le professeur depuis le démarrage du projet jusqu'à l'arrêt du cours, **sans donner les corrigés tout faits**, afin de pouvoir guider la réflexion et la réalisation de l'exercice.
 

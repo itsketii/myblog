@@ -1,0 +1,331 @@
+/* =====================================================
+   style.css : blog de Ketsia
+   Palette accordée au portfolio (violet sur fond violet-noir)
+   ===================================================== */
+
+/* ---------- Variables ---------- */
+:root {
+    --bg: #080612;
+    --card: #151122;
+    --line: #272036;
+    --pill: #241d36;
+    --ink: #f3f0fa;
+    --mut: #a29cb8;
+    --soft: #c9c3de;
+    --peri: #e3d9fc;
+    --accent: #bf40fa;
+    --blue: #4928c2;
+    --velvet: #5b2a62;
+    --black: #040607;
+    --serif: "DM Serif Display", Georgia, serif;
+    --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --page: 1344px;
+    --flou: 6px;          /* flou de l'image à la une avant le survol */
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--peri); }
+a:focus-visible { outline: 2px solid var(--peri); outline-offset: 3px; }
+
+/* le bandeau incliné, la lueur et l'ombre dépassent un peu : on les coupe sur les côtés */
+.page { overflow-x: clip; }
+
+/* ---------- Menu : capsule fixe, floutée, qui reste en haut quand on défile ---------- */
+.nav {
+    position: sticky;
+    top: 16px;
+    z-index: 100;
+    width: min(calc(100% - 48px), 1296px);
+    margin: 16px auto 0;
+    padding: 10px 12px 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(21, 17, 34, 0.9);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+/* petit écran : le menu fait plusieurs lignes, on ne le garde pas collé en haut */
+@media (max-width: 760px) { .nav { border-radius: 28px; position: static; } }
+
+.logo { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 28px; }
+.logo__k {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--black);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    transition: transform 0.3s ease;
+}
+.logo:hover .logo__k { transform: rotate(-8deg) scale(1.08); }
+
+.nav__liens { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 15px; font-weight: 500; }
+.nav__lien {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    transition: background 0.25s, color 0.25s;
+}
+.nav__lien:hover, .nav__lien.est-actif { background: var(--pill); color: var(--peri); }
+.nav__lien--portfolio { color: var(--accent); }
+.fleche { display: inline-block; transition: transform 0.25s; }
+.nav__lien:hover .fleche { transform: translate(2px, -2px); }
+.nav__cta { background: var(--accent); color: var(--black); font-weight: 700; }
+.nav__cta:hover { background: var(--peri); color: var(--black); }
+
+/* ---------- Composants réutilisables ---------- */
+.pastille {
+    display: inline-block;
+    background: var(--pill);
+    color: var(--peri);
+    padding: 7px 16px;
+    border-radius: 999px;
+}
+.pastille--accent { background: var(--accent); color: var(--black); font-weight: 700; }
+
+.bouton {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 44px;
+    background: var(--accent);
+    color: var(--black);
+    font-weight: 700;
+    font-size: 17px;
+    padding: 16px 32px;
+    border-radius: 999px;
+}
+.bouton:hover { background: var(--peri); color: var(--black); }
+.bouton--contour { background: transparent; color: var(--peri); border: 1px solid var(--velvet); padding: 15px 32px; }
+.bouton--contour:hover { background: var(--pill); color: var(--peri); }
+
+.vide {
+    min-height: 160px;
+    border: 2px dashed var(--velvet);
+    border-radius: 24px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    font-family: var(--serif);
+    font-size: 28px;
+    color: var(--mut);
+    text-align: center;
+}
+
+/* ---------- Article à la une ---------- */
+.une {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 24px 24px 88px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 64px;
+    align-items: center;
+}
+.une__texte { display: flex; flex-direction: column; gap: 28px; }
+.etiquette { font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }
+.une__titre { font-size: clamp(56px, 8.5vw, 124px); line-height: 0.95; letter-spacing: -2px; color: var(--peri); }
+.une__meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14px; }
+.date { color: var(--mut); font-size: 14px; padding: 7px 4px; }
+.une__extrait { font-size: 21px; color: var(--soft); max-width: 520px; }
+
+.une__visuel { position: relative; }
+/* lueur floue derrière l'image */
+.une__visuel::before {
+    content: "";
+    position: absolute;
+    inset: -14%;
+    background:
+        radial-gradient(closest-side at 32% 38%, var(--accent) 0%, transparent 72%),
+        radial-gradient(closest-side at 72% 68%, var(--blue) 0%, transparent 72%);
+    opacity: 0.6;
+    filter: blur(36px);
+    pointer-events: none;
+}
+/* le cadre : coupe l'image et porte le bloc de couleur décalé */
+.une__cadre {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--velvet);
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 16px 16px 0 var(--accent);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+.une__image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: var(--card);
+    transition: filter 0.6s ease, transform 0.6s ease;
+}
+.une__image--vide { display: flex; align-items: center; justify-content: center; color: var(--mut); }
+
+/* effet au survol (seulement avec une souris) : l'image floue devient nette */
+@media (hover: hover) {
+    .une__image { filter: blur(var(--flou)) saturate(0.8) brightness(0.9); transform: scale(1.1); }
+    .une__visuel:hover .une__image { filter: none; transform: scale(1); }
+    .une__visuel:hover .une__cadre { transform: translate(-4px, -4px); box-shadow: 20px 20px 0 var(--accent); }
+}
+
+/* ---------- Bandeau défilant ---------- */
+.bandeau {
+    background: var(--accent);
+    color: var(--black);
+    overflow: hidden;
+    padding: 18px 0;
+    font-family: var(--serif);
+    font-size: 30px;
+    transform: rotate(-1.2deg);
+    margin: 0 -20px;
+}
+/* la piste contient le même groupe de mots 2 fois et glisse de la moitié de sa largeur */
+.bandeau__piste {
+    display: flex;
+    width: max-content;
+    animation: defile 40s linear infinite;
+}
+.bandeau:hover .bandeau__piste { animation-play-state: paused; }
+.bandeau__groupe { display: flex; flex-shrink: 0; }
+.bandeau span { white-space: nowrap; }
+/* l'étoile entre chaque mot : fichier static/img/star.svg utilisé comme masque */
+.bandeau span::after {
+    content: "";
+    display: inline-block;
+    width: 22px; height: 22px;
+    margin: 0 28px;
+    vertical-align: middle;
+    background: var(--black);
+    -webkit-mask: url("../img/star.svg") center / contain no-repeat;
+    mask: url("../img/star.svg") center / contain no-repeat;
+}
+@keyframes defile {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* ---------- Derniers articles ---------- */
+.derniers { max-width: var(--page); margin: 0 auto; padding: 96px 24px 40px; }
+.derniers__tete {
+    display: flex; flex-wrap: wrap; gap: 16px;
+    align-items: baseline; justify-content: space-between;
+    margin-bottom: 56px;
+}
+.derniers__titre { font-size: clamp(44px, 5.5vw, 72px); letter-spacing: -1px; color: var(--peri); }
+.derniers__tout { font-size: 15px; font-weight: 700; color: var(--accent); }
+
+/* ---------- Cartes (structure commune) ---------- */
+.cartes { display: grid; gap: 32px; align-items: start; }
+.carte {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 12px 12px 24px;
+    transition: border-color 0.2s;
+}
+.carte:hover { border-color: var(--accent); }
+.carte__image { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--pill); border-radius: 16px; }
+.carte__image--vide { display: flex; align-items: center; justify-content: center; color: var(--mut); font-size: 14px; }
+.carte__corps { display: flex; flex-direction: column; gap: 16px; padding: 0 12px; }
+.carte__haut { display: flex; gap: 10px; align-items: center; }
+.carte__haut .pastille { padding: 5px 14px; font-size: 13px; }
+.carte__numero { font-family: var(--serif); font-size: 24px; color: var(--accent); }
+.carte__titre { font-size: 28px; line-height: 1.1; }
+.carte__extrait { display: none; color: var(--soft); }
+.carte__date { font-size: 14px; color: var(--mut); }
+
+/* ---------- Layouts selon le nombre d'articles (hors la une) ---------- */
+
+/* 1 article : une grande carte horizontale (image à gauche, texte à droite) */
+.cartes--un .carte {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    align-items: center;
+    gap: 32px;
+    padding: 20px;
+}
+.cartes--un .carte__image { aspect-ratio: 4 / 3; border-radius: 20px; }
+.cartes--un .carte__titre { font-size: clamp(34px, 4vw, 52px); }
+.cartes--un .carte__extrait { display: block; font-size: 18px; }
+
+/* 2 articles : deux grandes cartes côte à côte */
+.cartes--deux { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.cartes--deux .carte__image { aspect-ratio: 16 / 10; }
+.cartes--deux .carte__titre { font-size: clamp(30px, 3vw, 40px); }
+.cartes--deux .carte__extrait { display: block; }
+
+/* 3 articles : trois colonnes égales */
+.cartes--trois { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.cartes--trois .carte__image { aspect-ratio: 4 / 3; }
+.cartes--trois .carte__titre { font-size: 32px; }
+
+/* 4 articles et plus : grille de cartes qui se répartissent et passent à la ligne */
+.cartes--grille { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.cartes--grille .carte:nth-child(even) .carte__image { aspect-ratio: 1 / 1; }
+
+/* décalage "créatif" d'une carte sur deux : seulement sur grand écran */
+@media (min-width: 900px) {
+    .cartes--grille .carte:nth-child(even),
+    .cartes--deux .carte:nth-child(2),
+    .cartes--trois .carte:nth-child(2) { margin-top: 56px; }
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 96px 24px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+.pied__titre {
+    font-size: clamp(80px, 15vw, 220px);
+    line-height: 0.85;
+    letter-spacing: -4px;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--accent);
+}
+/* chaque lettre est un <span> : elles se soulèvent l'une après l'autre (--i = position de la lettre) */
+.pied__titre span {
+    display: inline-block;
+    animation: vague 4s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.14s);
+    transition: color 0.3s;
+}
+.pied__titre span:hover { color: var(--accent); }
+@keyframes vague {
+    0%, 45%, 100% { transform: translateY(0); }
+    22%           { transform: translateY(-0.14em); }
+}
+.pied__texte { font-size: 21px; color: var(--soft); max-width: 560px; }
+.pied__boutons { display: flex; flex-wrap: wrap; gap: 16px; }
+.pied__bas { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; color: var(--mut); }
+
+/* ---------- Accessibilité : pas d'animation si l'utilisateur la désactive ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .bandeau__piste, .pied__titre span { animation: none; }
+    .une__image, .une__cadre { transition: none; }
+}
